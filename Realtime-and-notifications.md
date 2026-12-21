@@ -4,7 +4,9 @@
 
 The web role keeps a server-sent events stream at `GET /api/v1/events`. It sends short **signals** ("this record changed", "you have a notification"). The client then reads the data again through the normal API, so permissions apply as always.
 
-The admin is built to refresh lists and records when somebody else changes them. **In 0.7.0 this does not happen in a single-company project** (the default): the permission check drops the signals about records, so reload the page to see what others changed. Signals about notifications do arrive.
+The admin refreshes lists and records when somebody else changes them. A person gets the signal about a record only if they may read that kind of record.
+
+**In 0.7.0 this does not happen in a single-company project** (`tenancy.mode: 'single'`, the default): the permission check drops the signals about records, so reload the page to see what others changed. Signals about notifications do arrive. 0.7.1 fixes this; you change nothing in your project.
 
 It needs Valkey (`REDIS_URL`). Without it the stream is off, and clients ask from time to time instead. Behind a reverse proxy, turn off response buffering for this address.
 

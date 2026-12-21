@@ -41,8 +41,9 @@ Lỗi nào của framework cũng có `code` và `fix`. Đọc `fix` trước.
 | `403 HTTP_CSRF_FAILED` | script dùng cookie phải gửi `sec-fetch-site: same-origin`. Thông báo lỗi nhắc `/api/v1/csrf`; route này không tồn tại ở 0.7.0 |
 | Quản trị viên bị `403` ở entity hoặc plugin mới | chạy lại `bieberkit db:seed` |
 | `403 MISSING_OR_NULL_ORIGIN` khi đăng nhập | script dùng `fetch` phải gửi `origin` bằng `APP_URL` |
-| Workflow vẫn `waiting` sau khi duyệt | [giới hạn của 0.7.0](Ch%E1%BB%A9ng-t%E1%BB%AB-PDF-v%C3%A0-quy-tr%C3%ACnh): tự đánh thức run |
-| Danh sách không hiện thay đổi của người khác | [giới hạn của 0.7.0](Th%E1%BB%9Di-gian-th%E1%BB%B1c-v%C3%A0-th%C3%B4ng-b%C3%A1o): tải lại trang |
+| Workflow vẫn `waiting` sau khi duyệt | dự án một công ty ở 0.7.0: nâng lên 0.7.1, hoặc [tự đánh thức run](Ch%E1%BB%A9ng-t%E1%BB%AB-PDF-v%C3%A0-quy-tr%C3%ACnh#dự-án-một-công-ty-ở-070). Run đã kẹt từ trước khi nâng cấp cũng cần làm vậy một lần |
+| `NOTIFICATIONS_ROLE_UNKNOWN` trong một bước của workflow, dù role có tồn tại | dự án một công ty ở 0.7.0: bước không có role nào. Nâng lên 0.7.1, hoặc [gửi theo id người dùng](Ch%E1%BB%A9ng-t%E1%BB%AB-PDF-v%C3%A0-quy-tr%C3%ACnh#dự-án-một-công-ty-ở-070) |
+| Danh sách không hiện thay đổi của người khác | Valkey đã chạy chưa (`REDIS_URL`)? Trong dự án một công ty ở 0.7.0 đây là [giới hạn](Th%E1%BB%9Di-gian-th%E1%BB%B1c-v%C3%A0-th%C3%B4ng-b%C3%A1o): nâng lên 0.7.1, hoặc tải lại trang |
 | `403 AUTHZ_UNSUPPORTED_CONDITION` | điều kiện dòng gọi `createdBy`, đường dẫn có dấu chấm, hoặc toán tử không hỗ trợ |
 | `412 DATA_VERSION_STALE` | đọc lại bản ghi rồi thử lại |
 | `428 HTTP_PRECONDITION_REQUIRED` | gửi `If-Match` kèm version |

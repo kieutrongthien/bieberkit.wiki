@@ -81,9 +81,18 @@ Add the package (`pnpm --filter ./apps/server add @bieberkit/workflows`), add th
 | Failure | the `compensate` of the finished steps runs in reverse order |
 | Waiting | `waitForTimer`, `waitForEvent`, `waitForTransition` hold no worker |
 
-### A limit in 0.7.0: waiting for an event
+### The tenant inside a step
 
-In a single-company project (`tenancy.mode: 'single'`, the default), `waitForEvent` and `waitForTransition` **do not resume by themselves**: the run stays `waiting` after the approval. `waitForTimer` works. Until a release fixes this, wake the run from a route or service of your own, after the change is committed:
+In a single-company project (`tenancy.mode: 'single'`, the default), a step has the roles and the settings of a normal request, and `ctx.tenantId` of the step is empty, as it is in a route. Do not require it. With `shared-schema`, a step runs as the tenant of its run. This is so from 0.7.1; 0.7.0 behaves differently, see below.
+
+### Single-company projects on 0.7.0
+
+Two things do not work in 0.7.0 in a single-company project. 0.7.1 fixes both.
+
+- A step has no roles. For example, `notifier.send` with `to: { role: 'sales-manager' }` fails inside a step with `NOTIFICATIONS_ROLE_UNKNOWN`. Send to user ids instead.
+- `waitForEvent` and `waitForTransition` **do not resume by themselves**: the run stays `waiting` after the approval. `waitForTimer` works.
+
+On 0.7.0, wake a waiting run from a route or service of your own, after the change is committed:
 
 ```ts
 import { DEFAULT_TENANT } from '@bieberkit/data/orm';
@@ -96,6 +105,14 @@ await ctx.services.workflows.wake({
 ```
 
 `wake` believes what you give it: read the record first and check that it is approved. This was not tried with `shared-schema`.
+
+When you upgrade to 0.7.1:
+
+- Remove that call. New events wake their runs.
+- A run that is already stuck stays `waiting`, because its event has passed. Wake it once with the call above, or cancel it and start again.
+- `ctx.tenantId` of a step becomes empty. Change a step that requires a value.
+- A step reads and writes settings as a request does, no longer as settings of the default tenant.
+- A step that passed `ctx.tenantId` to `nextSequence` now uses the same counter as your routes. That counter does not continue from the one of the step, so check for duplicate numbers **before** you upgrade.
 
 A transition on a record also needs `If-Match`, like every update: see [API](REST-API).
 

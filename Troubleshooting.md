@@ -41,8 +41,9 @@ Every framework error has a `code` and a `fix`. Read the `fix` first.
 | `403 HTTP_CSRF_FAILED` | a script with a cookie must send `sec-fetch-site: same-origin`. The error text mentions `/api/v1/csrf`; that route does not exist in 0.7.0 |
 | `403` for the administrator on a new entity or plugin | run `bieberkit db:seed` again |
 | `403 MISSING_OR_NULL_ORIGIN` on sign in | a script with `fetch` must send `origin` with `APP_URL` |
-| A workflow stays `waiting` after the approval | a [limit of 0.7.0](Documents-and-workflows): wake it yourself |
-| A list does not show what another person changed | a [limit of 0.7.0](Realtime-and-notifications): reload the page |
+| A workflow stays `waiting` after the approval | single-company project on 0.7.0: upgrade to 0.7.1, or [wake it yourself](Documents-and-workflows#single-company-projects-on-070). A run that was stuck before the upgrade needs that once |
+| `NOTIFICATIONS_ROLE_UNKNOWN` in a workflow step, though the role exists | single-company project on 0.7.0: a step has no roles. Upgrade to 0.7.1, or [send to user ids](Documents-and-workflows#single-company-projects-on-070) |
+| A list does not show what another person changed | is Valkey running (`REDIS_URL`)? In a single-company project on 0.7.0 it is a [limit](Realtime-and-notifications): upgrade to 0.7.1, or reload the page |
 | `403 AUTHZ_UNSUPPORTED_CONDITION` | a row condition names `createdBy`, a dotted path or an unsupported operator |
 | `412 DATA_VERSION_STALE` | read the record again and retry |
 | `428 HTTP_PRECONDITION_REQUIRED` | send `If-Match` with the version |

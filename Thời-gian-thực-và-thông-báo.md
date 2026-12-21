@@ -4,7 +4,9 @@
 
 Role web giữ một luồng server-sent events tại `GET /api/v1/events`. Nó gửi các **tín hiệu** ngắn ("bản ghi này đã đổi", "bạn có thông báo"). Client sau đó đọc lại dữ liệu qua API bình thường, nên quyền vẫn được áp dụng như mọi khi.
 
-Admin được thiết kế để tự làm mới danh sách và bản ghi khi người khác sửa. **Ở 0.7.0, việc này không xảy ra trong dự án một công ty** (mặc định): bước kiểm quyền loại bỏ các tín hiệu về bản ghi, nên phải tải lại trang mới thấy thay đổi của người khác. Tín hiệu thông báo vẫn tới.
+Admin tự làm mới danh sách và bản ghi khi người khác sửa. Một người chỉ nhận tín hiệu về một bản ghi nếu họ được đọc loại bản ghi đó.
+
+**Ở 0.7.0, việc này không xảy ra trong dự án một công ty** (`tenancy.mode: 'single'`, mặc định): bước kiểm quyền loại bỏ các tín hiệu về bản ghi, nên phải tải lại trang mới thấy thay đổi của người khác. Tín hiệu thông báo vẫn tới. 0.7.1 sửa lỗi này; dự án của bạn không phải đổi gì.
 
 Tính năng cần Valkey (`REDIS_URL`). Không có thì luồng bị tắt, client hỏi lại định kỳ. Sau reverse proxy, hãy tắt buffering response cho địa chỉ này.
 

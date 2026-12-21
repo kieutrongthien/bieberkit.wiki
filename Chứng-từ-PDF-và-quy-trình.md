@@ -81,9 +81,18 @@ Thêm package (`pnpm --filter ./apps/server add @bieberkit/workflows`), thêm wo
 | Thất bại | `compensate` của các bước đã xong chạy theo thứ tự ngược |
 | Chờ | `waitForTimer`, `waitForEvent`, `waitForTransition` không giữ worker |
 
-### Giới hạn ở 0.7.0: chờ sự kiện
+### Tenant bên trong một bước
 
-Trong dự án một công ty (`tenancy.mode: 'single'`, mặc định), `waitForEvent` và `waitForTransition` **không tự chạy tiếp**: run vẫn `waiting` sau khi đã duyệt. `waitForTimer` chạy bình thường. Cho đến khi có bản sửa, hãy đánh thức run từ route hoặc service của bạn, sau khi thay đổi đã commit:
+Trong dự án một công ty (`tenancy.mode: 'single'`, mặc định), một bước có role và setting giống một request bình thường, và `ctx.tenantId` của bước để trống, như trong route. Đừng bắt buộc phải có nó. Với `shared-schema`, bước chạy với tenant của run. Hành vi này có từ 0.7.1; 0.7.0 chạy khác, xem bên dưới.
+
+### Dự án một công ty ở 0.7.0
+
+Ở 0.7.0 có hai việc không chạy được trong dự án một công ty. 0.7.1 sửa cả hai.
+
+- Một bước không có role nào. Ví dụ `notifier.send` với `to: { role: 'sales-manager' }` trong bước sẽ lỗi `NOTIFICATIONS_ROLE_UNKNOWN`. Hãy gửi theo id người dùng.
+- `waitForEvent` và `waitForTransition` **không tự chạy tiếp**: run vẫn `waiting` sau khi đã duyệt. `waitForTimer` chạy bình thường.
+
+Ở 0.7.0, hãy đánh thức run đang chờ từ route hoặc service của bạn, sau khi thay đổi đã commit:
 
 ```ts
 import { DEFAULT_TENANT } from '@bieberkit/data/orm';
@@ -96,6 +105,14 @@ await ctx.services.workflows.wake({
 ```
 
 `wake` tin vào dữ liệu bạn đưa: hãy đọc bản ghi trước và kiểm tra là nó đã được duyệt. Chưa thử với `shared-schema`.
+
+Khi nâng lên 0.7.1:
+
+- Bỏ lời gọi đó. Sự kiện mới sẽ tự đánh thức run.
+- Run đang kẹt vẫn `waiting`, vì sự kiện của nó đã trôi qua. Đánh thức một lần bằng lời gọi trên, hoặc hủy rồi khởi động lại.
+- `ctx.tenantId` của bước trở thành trống. Sửa bước nào bắt buộc phải có giá trị.
+- Bước đọc và ghi setting như một request, không còn là setting của tenant mặc định.
+- Bước nào truyền `ctx.tenantId` vào `nextSequence` giờ dùng chung bộ đếm với route. Bộ đếm đó không chạy tiếp từ bộ đếm của bước, nên hãy kiểm tra trùng số **trước khi** nâng cấp.
 
 Chuyển trạng thái một bản ghi cũng cần `If-Match`, giống mọi lần sửa: xem [API](API-REST).
 
