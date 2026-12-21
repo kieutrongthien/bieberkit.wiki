@@ -1,0 +1,42 @@
+🌐 [Tiếng Việt](Th%E1%BB%9Di-gian-th%E1%BB%B1c-v%C3%A0-th%C3%B4ng-b%C3%A1o)
+
+## Signals, not data
+
+The web role keeps a server-sent events stream at `GET /api/v1/events`. It sends short **signals** ("this record changed", "you have a notification"). The client then reads the data again through the normal API, so permissions apply as always.
+
+The admin is built to refresh lists and records when somebody else changes them. **In 0.7.0 this does not happen in a single-company project** (the default): the permission check drops the signals about records, so reload the page to see what others changed. Signals about notifications do arrive.
+
+It needs Valkey (`REDIS_URL`). Without it the stream is off, and clients ask from time to time instead. Behind a reverse proxy, turn off response buffering for this address.
+
+## Notifications
+
+The `notifications` plugin gives each person an inbox in the admin, and optionally mail.
+
+```ts
+await ctx.services.notifier.send({
+  to: userId,                      // a user id, a list of ids, or { role: 'sales-manager' }
+  title: 'Order waiting for approval',
+  body: 'Order SO-2026-00001',
+  level: 'info',                   // info, success, warning, error
+  category: 'sales.approval',
+  link: '/sales/orders',
+  channels: ['in-app', 'mail'],
+  dedupeKey: `approve-${orderId}`,
+});
+```
+
+The service is typed when your file imports `@bieberkit/plugin-notifications`.
+
+- A second send with the same `dedupeKey` to the same person does nothing.
+- People choose per category whether they get the inbox entry and the mail.
+- Read notifications are deleted after `NOTIFICATIONS_RETENTION_DAYS` (90).
+
+## Webhooks
+
+To tell **another system** about events, use the `webhooks` plugin: see [Integration](Integration#webhooks-from-bieberkit-to-another-system).
+
+Reference: [realtime](https://github.com/kieutrongthien/bieberkit/blob/main/docs/modules/realtime.md).
+
+---
+
+<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
