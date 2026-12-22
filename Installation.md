@@ -14,15 +14,15 @@ SQLite needs nothing else, so you can try BieberKit without Docker.
 
 ```sh
 corepack enable
-pnpm create bieberkit@beta shop
+pnpm create bieberkit shop
 ```
 
-Keep the `@beta`. Without it you get an empty placeholder package.
+This installs the version with the npm tag `latest`, which is 1.0.0 or later. A project that you made with a 0.x beta keeps its pinned versions: see [Upgrading](Upgrading).
 
 The command asks for the template, the database and the license. To skip the questions, pass flags:
 
 ```sh
-pnpm create bieberkit@beta shop --yes --template blank --db sqlite
+pnpm create bieberkit shop --yes --template blank --db sqlite
 ```
 
 | Flag | Values | Default |
@@ -77,4 +77,4 @@ Next: [Project structure](Project-structure).
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

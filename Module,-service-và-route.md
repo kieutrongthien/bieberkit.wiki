@@ -78,4 +78,4 @@ Tham chiếu: [đặc tả module core](https://github.com/kieutrongthien/bieber
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

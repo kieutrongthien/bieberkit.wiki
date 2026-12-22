@@ -4,9 +4,11 @@ BieberKit là framework TypeScript mã nguồn mở (Apache 2.0) để làm ứn
 
 Bạn mô tả dữ liệu một lần. Từ mô tả đó, BieberKit sinh ra schema cơ sở dữ liệu, validation, REST API, tài liệu OpenAPI, phân quyền và màn hình quản trị. Phần bạn viết là quy tắc nghiệp vụ.
 
-Tài liệu này mô tả phiên bản **0.7.0** (tag `v0.7.0-beta`). BieberKit đang ở giai đoạn beta: các bản 0.x có thể thay đổi giữa các bản minor, vì vậy hãy ghim phiên bản.
+Tài liệu này mô tả phiên bản **1.0.0** (tag `v1.0.0`), bản ổn định đầu tiên. Code của nó giống hệt 0.7.2: số phiên bản và cách phát hành thay đổi, không thêm tính năng nào. Gói được đưa lên npm với tag `latest`.
 
-> Tag `beta` trên npm có thể đi sau repository. Ngày 2026-12-21 tag này đang trỏ tới 0.6.1. Kiểm tra bằng `npm view bieberkit dist-tags` và đọc changelog của phiên bản bạn cài.
+Từ 1.0.0, BieberKit theo Semantic Versioning: thay đổi phá vỡ API công khai cần bản major, tính năng mới cần bản minor, và bản sửa lỗi là bản patch. Một API công khai được đánh dấu lỗi thời ở một bản minor trước khi bị gỡ ở bản major kế tiếp. Các bản trước 1.0 là beta, và bản minor của chúng có thể phá vỡ tương thích. Dù vậy vẫn nên ghim phiên bản, và đọc changelog trước khi nâng cấp.
+
+> **Ổn định không có nghĩa là mọi thứ dự kiến cho 1.0 đã xong.** Helm chart, `bieberkit docker:init`, bài test nâng cấp từ bản major trước, các kiểm tra tải, khả năng truy cập và Lighthouse của release candidate, cùng việc rà soát bảo mật và chạy thử ở production, chưa được ghi nhận là xong trong roadmap. Đọc [những việc chưa xong](https://github.com/kieutrongthien/bieberkit/blob/main/docs/releases/1.0.0.md#what-is-not-done) trước khi bạn gọi một dự án của mình là ổn định.
 
 ## Bạn nhận được gì
 
@@ -52,4 +54,4 @@ Mới tiếp cận BieberKit? Đọc nhóm 1 rồi đến [Kiến trúc](Ki%E1%B
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

@@ -5,7 +5,7 @@ You will build a small inventory: products, stock movements, one rule ("stock ne
 Before you start, create a project as in [Installation](Installation):
 
 ```sh
-pnpm create bieberkit@beta shop --yes --template blank --db sqlite
+pnpm create bieberkit shop --yes --template blank --db sqlite
 cd shop
 pnpm install
 ```
@@ -377,4 +377,4 @@ Take out more than the stock and the answer is `409` with the code `INVENTORY_ST
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

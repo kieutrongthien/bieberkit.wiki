@@ -6,7 +6,7 @@ Inside a project, run `pnpm exec bieberkit <command>` (or `pnpm bieberkit <comma
 
 | Command | Does |
 | --- | --- |
-| `create <name>` | make a project (the same as `pnpm create bieberkit@beta`) |
+| `create <name>` | make a project (the same as `pnpm create bieberkit`) |
 | `upgrade [--to <v>] [--dry-run] [--no-install]` | move all packages to one version |
 
 ## Develop
@@ -17,7 +17,7 @@ Inside a project, run `pnpm exec bieberkit <command>` (or `pnpm bieberkit <comma
 | `build` | generate, type check, build validators, admin and site |
 | `start <role>` | run `web`, `worker`, `scheduler` or `migrate` from the build |
 | `test [filter] [--watch] [--coverage]` | tests |
-| `check [rule]` | project rules |
+| `check [rule]` | project rules (`check custom-fields` warns about an entity that opts in to custom fields with no `read` permission) |
 | `doctor` | do database, Valkey, mail and storage answer? |
 
 ## Database
@@ -73,4 +73,4 @@ pnpm build
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

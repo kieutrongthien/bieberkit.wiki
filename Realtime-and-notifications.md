@@ -6,7 +6,7 @@ The web role keeps a server-sent events stream at `GET /api/v1/events`. It sends
 
 The admin refreshes lists and records when somebody else changes them. A person gets the signal about a record only if they may read that kind of record.
 
-**In 0.7.0 this does not happen in a single-company project** (`tenancy.mode: 'single'`, the default): the permission check drops the signals about records, so reload the page to see what others changed. Signals about notifications do arrive. 0.7.1 fixes this; you change nothing in your project.
+**Only in 0.7.0 this did not happen in a single-company project** (`tenancy.mode: 'single'`, the default): the permission check dropped the signals about records, so the page had to be reloaded to see what others changed. Signals about notifications did arrive. 0.7.1 and later, 1.0.0 included, fix this; you change nothing in your project.
 
 It needs Valkey (`REDIS_URL`). Without it the stream is off, and clients ask from time to time instead. Behind a reverse proxy, turn off response buffering for this address.
 
@@ -41,4 +41,4 @@ Reference: [realtime](https://github.com/kieutrongthien/bieberkit/blob/main/docs
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

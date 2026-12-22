@@ -3,14 +3,14 @@
 ## Start with the cms template
 
 ```sh
-pnpm create bieberkit@beta mysite --template cms --db postgres
+pnpm create bieberkit mysite --template cms --db postgres
 ```
 
 It adds `apps/site` (a server-rendered TanStack Start website), a `forms` module for public forms, and these plugins: pages, categories, tags, menus, seo, theme, redirects, privacy, media.
 
 In the admin, editors write pages with a block editor, build menus, set SEO fields and redirects. The site renders them with a sitemap, `robots.txt`, a preview for drafts, one address per language (`/en/...`, `/vi/...`) and a cache that is cleared when content changes.
 
-- The template starts with one language, `en`. Add others to `locales.supported`, or `/vi/...` answers `404`.
+- The template starts with one language, `en`. Add others to `locales.supported`, or `/vi/...` answers `404`. A publication can only be written in a language that the site serves (`locales.supported`), and a site with more than one language lists them also in `apps/site/src/locales.ts`.
 - The sitemap is served only when the site runs with `APP_ENV=production` and `SITE_URL`.
 - `pnpm check` reports 4 warnings about personal data with no retention rule (forms and consent). Decide how long you keep it before you go live.
 
@@ -44,4 +44,4 @@ Reference: [content](https://github.com/kieutrongthien/bieberkit/blob/main/docs/
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

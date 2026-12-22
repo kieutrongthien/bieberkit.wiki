@@ -5,7 +5,7 @@ Bạn sẽ làm một kho hàng nhỏ: sản phẩm, phiếu nhập xuất, mộ
 Trước hết, tạo dự án như trong [Cài đặt](C%C3%A0i-%C4%91%E1%BA%B7t):
 
 ```sh
-pnpm create bieberkit@beta shop --yes --template blank --db sqlite
+pnpm create bieberkit shop --yes --template blank --db sqlite
 cd shop
 pnpm install
 ```
@@ -379,4 +379,4 @@ Xuất nhiều hơn tồn kho sẽ nhận `409` với mã `INVENTORY_STOCK_SHORT
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

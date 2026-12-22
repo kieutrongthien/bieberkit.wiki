@@ -14,7 +14,7 @@ Every framework error has a `code` and a `fix`. Read the `fix` first.
 
 | Symptom | Cause and fix |
 | --- | --- |
-| The created folder is empty or the command does nothing | `pnpm create bieberkit` without `@beta` installs a placeholder. Use `pnpm create bieberkit@beta` |
+| The created folder is empty or the command does nothing | you got the empty placeholder `0.0.1`, which was the npm tag `latest` before 1.0.0. Check `npm view bieberkit dist-tags`: `latest` must be 1.0.0 or later. If it is not, or a cache serves the old answer, run `pnpm create bieberkit@1.0.0` |
 | A new version "does not exist" | it is younger than `minimumReleaseAge` (7 days) |
 | Errors about syntax or `node:sqlite` | Node.js is older than 24.12 |
 
@@ -38,12 +38,12 @@ Every framework error has a `code` and a `fix`. Read the `fix` first.
 | `400` on money | the amount is a string: `{"amount":"45000","currency":"VND"}` |
 | `400` on a query parameter | unknown parameter, or filtering on a field without an index |
 | `400` when changing a state | use `POST .../actions/<name>`, not `PATCH` |
-| `403 HTTP_CSRF_FAILED` | a script with a cookie must send `sec-fetch-site: same-origin`. The error text mentions `/api/v1/csrf`; that route does not exist in 0.7.0 |
+| `403 HTTP_CSRF_FAILED` | a script with a cookie must send `sec-fetch-site: same-origin`. The error text mentions `/api/v1/csrf`; the API server of 1.0.0 does not serve that route |
 | `403` for the administrator on a new entity or plugin | run `bieberkit db:seed` again |
 | `403 MISSING_OR_NULL_ORIGIN` on sign in | a script with `fetch` must send `origin` with `APP_URL` |
-| A workflow stays `waiting` after the approval | single-company project on 0.7.0: upgrade to 0.7.1, or [wake it yourself](Documents-and-workflows#single-company-projects-on-070). A run that was stuck before the upgrade needs that once |
-| `NOTIFICATIONS_ROLE_UNKNOWN` in a workflow step, though the role exists | single-company project on 0.7.0: a step has no roles. Upgrade to 0.7.1, or [send to user ids](Documents-and-workflows#single-company-projects-on-070) |
-| A list does not show what another person changed | is Valkey running (`REDIS_URL`)? In a single-company project on 0.7.0 it is a [limit](Realtime-and-notifications): upgrade to 0.7.1, or reload the page |
+| A workflow stays `waiting` after the approval | the project still runs 0.7.0 (single company): upgrade to 0.7.1 or later, or [wake it yourself](Documents-and-workflows#single-company-projects-on-070). A run that was stuck before the upgrade needs that once |
+| `NOTIFICATIONS_ROLE_UNKNOWN` in a workflow step, though the role exists | the project still runs 0.7.0 (single company): a step has no roles. Upgrade to 0.7.1 or later, or [send to user ids](Documents-and-workflows#single-company-projects-on-070) |
+| A list does not show what another person changed | is Valkey running (`REDIS_URL`)? In a single-company project on 0.7.0 it is a [limit](Realtime-and-notifications): upgrade to 0.7.1 or later, or reload the page |
 | `403 AUTHZ_UNSUPPORTED_CONDITION` | a row condition names `createdBy`, a dotted path or an unsupported operator |
 | `412 DATA_VERSION_STALE` | read the record again and retry |
 | `428 HTTP_PRECONDITION_REQUIRED` | send `If-Match` with the version |
@@ -64,4 +64,4 @@ Take the `traceId` of the error, search the logs for it, and open an issue on [G
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

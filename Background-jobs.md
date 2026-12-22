@@ -73,4 +73,4 @@ Reference: [queue](https://github.com/kieutrongthien/bieberkit/blob/main/docs/mo
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

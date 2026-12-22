@@ -95,4 +95,4 @@ Tiếp theo: [Checklist bảo mật](Checklist-b%E1%BA%A3o-m%E1%BA%ADt).
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

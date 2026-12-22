@@ -79,4 +79,4 @@ Tài liệu cho tác giả plugin, đủ mọi slot và hook của admin: [docs/
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

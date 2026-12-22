@@ -66,4 +66,4 @@ Xem thêm [Gỡ lỗi thường gặp](G%E1%BB%A1-l%E1%BB%97i-th%C6%B0%E1%BB%9Dn
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

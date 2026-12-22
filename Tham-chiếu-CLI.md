@@ -6,7 +6,7 @@ Trong dự án, chạy `pnpm exec bieberkit <lệnh>` (hoặc `pnpm bieberkit <l
 
 | Lệnh | Làm gì |
 | --- | --- |
-| `create <name>` | tạo dự án (giống `pnpm create bieberkit@beta`) |
+| `create <name>` | tạo dự án (giống `pnpm create bieberkit`) |
 | `upgrade [--to <v>] [--dry-run] [--no-install]` | chuyển mọi package sang một phiên bản |
 
 ## Phát triển
@@ -17,7 +17,7 @@ Trong dự án, chạy `pnpm exec bieberkit <lệnh>` (hoặc `pnpm bieberkit <l
 | `build` | sinh code, kiểm tra kiểu, build validator, admin và site |
 | `start <role>` | chạy `web`, `worker`, `scheduler` hoặc `migrate` từ bản build |
 | `test [filter] [--watch] [--coverage]` | chạy test |
-| `check [rule]` | kiểm tra quy tắc dự án |
+| `check [rule]` | kiểm tra quy tắc dự án (`check custom-fields` cảnh báo entity bật custom field mà không có permission `read`) |
 | `doctor` | database, Valkey, mail, storage có trả lời không? |
 
 ## Database
@@ -73,4 +73,4 @@ pnpm build
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

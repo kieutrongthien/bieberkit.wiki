@@ -79,7 +79,7 @@ defineEntity({ name: 'sales.Order', tenant: true, ... })
 - The database itself rejects a reference from one tenant to a row of another.
 - Raw SQL does not pass the filter. `bieberkit check` warns when a statement names a tenant table without the tenant.
 
-> **Limit in 0.7.0:** tenancy works through the API. The admin app has no tenant switcher and sends no `X-Tenant` header, and no screen creates tenants. Your code keeps the list of companies and gives users roles in each (`createRole` and `assignRole` of `@bieberkit/auth`). Check this before you plan a multi-company product on the admin.
+> **Limit in 1.0.0:** tenancy works through the API. The admin app has no tenant switcher and sends no `X-Tenant` header, and no screen creates tenants. Your code keeps the list of companies and gives users roles in each (`createRole` and `assignRole` of `@bieberkit/auth`). Check this before you plan a multi-company product on the admin.
 
 Turning tenancy on later means migrating data. Decide early.
 
@@ -95,4 +95,4 @@ See [Testing](Testing).
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

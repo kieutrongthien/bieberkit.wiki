@@ -80,4 +80,4 @@ Tiếp theo: [Entity và dữ liệu](Entity-v%C3%A0-d%E1%BB%AF-li%E1%BB%87u). T
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

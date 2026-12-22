@@ -80,4 +80,4 @@ Tiếp theo: [Xây hệ thống đầu tiên](X%C3%A2y-h%E1%BB%87-th%E1%BB%91ng-
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

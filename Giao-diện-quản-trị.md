@@ -21,6 +21,21 @@ fields: {
 
 Ngôn ngữ, nhóm menu, màu và logo lấy từ `bieberkit.config.ts` (xem [Cấu hình](C%E1%BA%A5u-h%C3%ACnh)).
 
+## Giao diện của admin
+
+Màu, tên và logo của dự án bắt đầu từ `bieberkit.config.ts`. Khi server đang chạy, quản trị viên có quyền `settings.manage` đổi chúng ở nhóm **Appearance** trong màn hình thiết lập:
+
+| Thiết lập | Hiện ở đâu |
+| --- | --- |
+| `settings.site.logo` | khung và màn đăng nhập |
+| `settings.site.logo-dark` | như trên, khi đang dùng bảng màu tối |
+| `settings.site.favicon` | biểu tượng của tab trình duyệt |
+| `settings.site.tagline` | câu ở màn đăng nhập, mỗi ngôn ngữ của admin một câu |
+
+Tệp tải lên là PNG, JPEG, WebP hoặc SVG, tối đa khoảng 43 KB. Ảnh được phục vụ ở `/api/v1/settings/look/<logo|logo-dark|favicon>?v=<version>`, trình duyệt giữ mãi; ảnh mới là địa chỉ mới. `GET /api/v1/settings/look` và `GET /api/v1/settings/public` trả địa chỉ đó, không còn là giá trị `data:`. Trang đổi ngay khi một thiết lập được lưu.
+
+Tham chiếu: [admin identity](https://github.com/kieutrongthien/bieberkit/blob/main/docs/modules/admin-identity.md).
+
 ## Màn hình tự viết
 
 Tạo `apps/admin/src/part.ts`. Đây là một admin part tên `app`.
@@ -118,4 +133,4 @@ Plugin dùng cùng các slot này, xem [Viết plugin](Vi%E1%BA%BFt-plugin).
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

@@ -39,6 +39,7 @@ A front end on **another origin** is not the expected setup: serve it on the sam
 - At least 8 characters; no composition rules.
 - Sign in and password reset are rate limited per address and per account.
 - Setting a password through a link ends every session of the account.
+- A reset or invitation link is stored as a SHA-256 hash (`reset-password:h:<hash>`), in the database and in Valkey, so a copy of either holds no live link. A link made before 0.7.2 works until it ends. A query of your own on `bk_auth_verifications` must look the link up by its hash.
 - Administrators invite, disable and re-enable users, reset two-factor, and end sessions, on the **Users** screen.
 
 ## Security policy
@@ -61,4 +62,4 @@ Reference: [auth module specification](https://github.com/kieutrongthien/bieberk
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

@@ -47,4 +47,4 @@ Report a vulnerability in BieberKit privately, as [SECURITY.md](https://github.c
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

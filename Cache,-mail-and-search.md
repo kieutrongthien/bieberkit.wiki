@@ -20,7 +20,7 @@ cache.tags(['sales.prices']).flushAfterCommit();
 
 Use `cache.tenant` for anything that belongs to a tenant. Never write the cache inside a transaction; use `flushAfterCommit`.
 
-`CACHE_DRIVER` is `memory`, `file`, `database` or `redis`. With several servers use `redis` or `database`.
+`CACHE_DRIVER` is `memory`, `file`, `database` or `redis`. With several servers use `redis` or `database`. With `file`, the cache starts empty after each restart, so a value that a flush had made unreadable cannot come back.
 
 ## Mail
 
@@ -60,4 +60,4 @@ Reference: [cache](https://github.com/kieutrongthien/bieberkit/blob/main/docs/mo
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

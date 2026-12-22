@@ -79,7 +79,7 @@ defineEntity({ name: 'sales.Order', tenant: true, ... })
 - Chính database từ chối tham chiếu từ tenant này sang dòng của tenant khác.
 - SQL thuần không qua bộ lọc. `bieberkit check` cảnh báo khi câu lệnh gọi bảng có tenant mà không nhắc tenant.
 
-> **Giới hạn ở 0.7.0:** tenancy dùng được qua API. Admin chưa có chỗ chọn tenant, không gửi header `X-Tenant`, và không có màn hình tạo tenant. Code của bạn phải tự giữ danh sách công ty và gán role cho người dùng ở từng công ty (`createRole`, `assignRole` của `@bieberkit/auth`). Hãy kiểm tra điểm này trước khi định làm sản phẩm nhiều công ty dựa trên admin.
+> **Giới hạn ở 1.0.0:** tenancy dùng được qua API. Admin chưa có chỗ chọn tenant, không gửi header `X-Tenant`, và không có màn hình tạo tenant. Code của bạn phải tự giữ danh sách công ty và gán role cho người dùng ở từng công ty (`createRole`, `assignRole` của `@bieberkit/auth`). Hãy kiểm tra điểm này trước khi định làm sản phẩm nhiều công ty dựa trên admin.
 
 Bật tenancy về sau nghĩa là phải di chuyển dữ liệu. Hãy quyết định sớm.
 
@@ -95,4 +95,4 @@ Xem [Kiểm thử](Ki%E1%BB%83m-th%E1%BB%AD).
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

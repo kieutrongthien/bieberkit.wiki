@@ -87,6 +87,8 @@ In a single-company project (`tenancy.mode: 'single'`, the default), a step has 
 
 ### Single-company projects on 0.7.0
 
+BieberKit 1.0.0 has the fixes below. This part is for a project that still runs 0.7.0, or that upgrades from it.
+
 Two things do not work in 0.7.0 in a single-company project. 0.7.1 fixes both.
 
 - A step has no roles. For example, `notifier.send` with `to: { role: 'sales-manager' }` fails inside a step with `NOTIFICATIONS_ROLE_UNKNOWN`. Send to user ids instead.
@@ -116,10 +118,10 @@ When you upgrade to 0.7.1:
 
 A transition on a record also needs `If-Match`, like every update: see [API](REST-API).
 
-A step can run twice after a crash, so use `ctx.idempotencyKey` when you call another system. The `workflows` plugin adds a screen to watch, retry and cancel runs.
+A step is taken with a lease before it runs, so two workers, a duplicate job or the sweep do not run it together. A step has `timeoutMs` (5 minutes unless it says, 1 hour at most) and `ctx.signal`, which is aborted on the timeout: give a long step a larger `timeoutMs`, and stop its work when the signal aborts. The lease was tested on SQLite only. A step can still run twice after a crash, so use `ctx.idempotencyKey` when you call another system. The `workflows` plugin adds a screen to watch, retry and cancel runs.
 
 Reference: [documents](https://github.com/kieutrongthien/bieberkit/blob/main/docs/modules/documents.md), [workflows](https://github.com/kieutrongthien/bieberkit/blob/main/docs/modules/workflows.md).
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

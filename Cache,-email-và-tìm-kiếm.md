@@ -20,7 +20,7 @@ cache.tags(['sales.prices']).flushAfterCommit();
 
 Dùng `cache.tenant` cho mọi thứ thuộc về tenant. Không ghi cache trong transaction; hãy dùng `flushAfterCommit`.
 
-`CACHE_DRIVER` là `memory`, `file`, `database` hoặc `redis`. Nhiều máy chủ thì dùng `redis` hoặc `database`.
+`CACHE_DRIVER` là `memory`, `file`, `database` hoặc `redis`. Nhiều máy chủ thì dùng `redis` hoặc `database`. Với `file`, cache bắt đầu trống sau mỗi lần khởi động lại, nên giá trị đã bị flush không thể quay lại.
 
 ## Email
 
@@ -60,4 +60,4 @@ Tham chiếu: [cache](https://github.com/kieutrongthien/bieberkit/blob/main/docs
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

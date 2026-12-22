@@ -3,14 +3,14 @@
 ## Bắt đầu với template cms
 
 ```sh
-pnpm create bieberkit@beta mysite --template cms --db postgres
+pnpm create bieberkit mysite --template cms --db postgres
 ```
 
 Template thêm `apps/site` (website TanStack Start render phía server), module `forms` cho form công khai, và các plugin: pages, categories, tags, menus, seo, theme, redirects, privacy, media.
 
 Trong admin, biên tập viên viết trang bằng trình soạn khối, dựng menu, đặt trường SEO và chuyển hướng. Website hiển thị chúng kèm sitemap, `robots.txt`, xem trước bản nháp, mỗi ngôn ngữ một địa chỉ (`/en/...`, `/vi/...`) và cache tự xóa khi nội dung đổi.
 
-- Template bắt đầu với một ngôn ngữ là `en`. Thêm ngôn ngữ khác vào `locales.supported`, nếu không `/vi/...` trả `404`.
+- Template bắt đầu với một ngôn ngữ là `en`. Thêm ngôn ngữ khác vào `locales.supported`, nếu không `/vi/...` trả `404`. Một bài chỉ được viết bằng ngôn ngữ mà website phục vụ (`locales.supported`), và website nhiều ngôn ngữ cũng liệt kê chúng trong `apps/site/src/locales.ts`.
 - Sitemap chỉ có khi site chạy với `APP_ENV=production` và `SITE_URL`.
 - `pnpm check` báo 4 cảnh báo về dữ liệu cá nhân chưa có quy tắc lưu giữ (form và consent). Hãy quyết định giữ bao lâu trước khi chạy thật.
 
@@ -44,4 +44,4 @@ Tham chiếu: [content](https://github.com/kieutrongthien/bieberkit/blob/main/do
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

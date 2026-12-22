@@ -87,6 +87,8 @@ Trong dự án một công ty (`tenancy.mode: 'single'`, mặc định), một b
 
 ### Dự án một công ty ở 0.7.0
 
+BieberKit 1.0.0 đã có các bản sửa dưới đây. Phần này dành cho dự án vẫn chạy 0.7.0, hoặc đang nâng cấp từ đó.
+
 Ở 0.7.0 có hai việc không chạy được trong dự án một công ty. 0.7.1 sửa cả hai.
 
 - Một bước không có role nào. Ví dụ `notifier.send` với `to: { role: 'sales-manager' }` trong bước sẽ lỗi `NOTIFICATIONS_ROLE_UNKNOWN`. Hãy gửi theo id người dùng.
@@ -116,10 +118,10 @@ Khi nâng lên 0.7.1:
 
 Chuyển trạng thái một bản ghi cũng cần `If-Match`, giống mọi lần sửa: xem [API](API-REST).
 
-Một bước có thể chạy hai lần sau khi sập, nên hãy dùng `ctx.idempotencyKey` khi gọi hệ thống khác. Plugin `workflows` thêm màn hình theo dõi, thử lại và hủy.
+Một bước được giữ bằng lease trước khi chạy, nên hai worker, một job trùng hay lượt quét không chạy nó cùng lúc. Một bước có `timeoutMs` (5 phút nếu không khai báo, tối đa 1 giờ) và `ctx.signal`, bị hủy khi hết thời gian: hãy cho bước chạy lâu một `timeoutMs` lớn hơn, và dừng việc khi signal bị hủy. Lease mới được thử trên SQLite. Một bước vẫn có thể chạy hai lần sau khi sập, nên hãy dùng `ctx.idempotencyKey` khi gọi hệ thống khác. Plugin `workflows` thêm màn hình theo dõi, thử lại và hủy.
 
 Tham chiếu: [documents](https://github.com/kieutrongthien/bieberkit/blob/main/docs/modules/documents.md), [workflows](https://github.com/kieutrongthien/bieberkit/blob/main/docs/modules/workflows.md).
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

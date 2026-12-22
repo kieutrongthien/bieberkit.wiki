@@ -4,9 +4,11 @@ BieberKit is an open-source TypeScript framework (Apache 2.0) for management-sty
 
 You describe your data once. BieberKit gives you the database schema, validation, a REST API, an OpenAPI document, permissions and admin screens from that description. You write the business rules.
 
-This guide describes version **0.7.0** (tag `v0.7.0-beta`). BieberKit is in beta: the 0.x releases can change between minor versions, so pin your versions.
+This guide describes version **1.0.0** (tag `v1.0.0`), the first stable release. It has the same code as 0.7.2: the number and the way it is published change, no feature is added. It is published on npm under the tag `latest`.
 
-> The npm tag `beta` can be behind the repository. On 2026-12-21 it points at 0.6.1. Check with `npm view bieberkit dist-tags` and read the changelog of the version you install.
+From 1.0.0 BieberKit follows Semantic Versioning: a breaking change of a public API needs a major release, a new feature a minor one, and a fix a patch. A public API is deprecated in a minor release before it is removed in the next major. The releases before 1.0 were betas, and a minor of them could break things. Pin your versions anyway, and read the changelog before you upgrade.
+
+> **Stable does not mean that everything planned for 1.0 is done.** The Helm chart, `bieberkit docker:init`, the upgrade test on the previous major, the load, accessibility and Lighthouse checks of a release candidate, and the security review with a pilot in production are not recorded as done in the roadmap. Read [what is not done](https://github.com/kieutrongthien/bieberkit/blob/main/docs/releases/1.0.0.md#what-is-not-done) before you call a project of yours stable.
 
 ## What you get
 
@@ -52,4 +54,4 @@ The specification is the source of truth: [docs/spec/SPEC.md](https://github.com
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

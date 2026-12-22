@@ -14,15 +14,15 @@ SQLite không cần gì thêm, nên bạn có thể thử BieberKit mà không c
 
 ```sh
 corepack enable
-pnpm create bieberkit@beta shop
+pnpm create bieberkit shop
 ```
 
-Nhớ giữ `@beta`. Thiếu nó bạn sẽ nhận một gói rỗng giữ chỗ.
+Lệnh cài phiên bản có tag npm `latest`, tức 1.0.0 trở lên. Dự án bạn đã tạo bằng một bản beta 0.x giữ nguyên các phiên bản đã ghim: xem [Nâng cấp](N%C3%A2ng-c%E1%BA%A5p).
 
 Lệnh sẽ hỏi template, database và license. Muốn bỏ qua câu hỏi thì truyền cờ:
 
 ```sh
-pnpm create bieberkit@beta shop --yes --template blank --db sqlite
+pnpm create bieberkit shop --yes --template blank --db sqlite
 ```
 
 | Cờ | Giá trị | Mặc định |
@@ -77,4 +77,4 @@ Tiếp theo: [Cấu trúc dự án](C%E1%BA%A5u-tr%C3%BAc-d%E1%BB%B1-%C3%A1n).
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

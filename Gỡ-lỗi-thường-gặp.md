@@ -14,7 +14,7 @@ Lỗi nào của framework cũng có `code` và `fix`. Đọc `fix` trước.
 
 | Hiện tượng | Nguyên nhân và cách sửa |
 | --- | --- |
-| Thư mục tạo ra trống hoặc lệnh không làm gì | `pnpm create bieberkit` thiếu `@beta` cài gói giữ chỗ. Dùng `pnpm create bieberkit@beta` |
+| Thư mục tạo ra trống hoặc lệnh không làm gì | bạn nhận gói giữ chỗ rỗng `0.0.1`, vốn là tag npm `latest` trước 1.0.0. Kiểm tra `npm view bieberkit dist-tags`: `latest` phải là 1.0.0 trở lên. Nếu chưa, hoặc cache còn trả kết quả cũ, chạy `pnpm create bieberkit@1.0.0` |
 | Phiên bản mới "không tồn tại" | bản đó chưa đủ `minimumReleaseAge` (7 ngày) |
 | Lỗi cú pháp hoặc lỗi `node:sqlite` | Node.js cũ hơn 24.12 |
 
@@ -38,12 +38,12 @@ Lỗi nào của framework cũng có `code` và `fix`. Đọc `fix` trước.
 | `400` ở trường tiền | amount là chuỗi: `{"amount":"45000","currency":"VND"}` |
 | `400` ở tham số truy vấn | tham số lạ, hoặc lọc theo field chưa có index |
 | `400` khi đổi trạng thái | dùng `POST .../actions/<name>`, không dùng `PATCH` |
-| `403 HTTP_CSRF_FAILED` | script dùng cookie phải gửi `sec-fetch-site: same-origin`. Thông báo lỗi nhắc `/api/v1/csrf`; route này không tồn tại ở 0.7.0 |
+| `403 HTTP_CSRF_FAILED` | script dùng cookie phải gửi `sec-fetch-site: same-origin`. Thông báo lỗi nhắc `/api/v1/csrf`; server API của 1.0.0 không phục vụ route này |
 | Quản trị viên bị `403` ở entity hoặc plugin mới | chạy lại `bieberkit db:seed` |
 | `403 MISSING_OR_NULL_ORIGIN` khi đăng nhập | script dùng `fetch` phải gửi `origin` bằng `APP_URL` |
-| Workflow vẫn `waiting` sau khi duyệt | dự án một công ty ở 0.7.0: nâng lên 0.7.1, hoặc [tự đánh thức run](Ch%E1%BB%A9ng-t%E1%BB%AB-PDF-v%C3%A0-quy-tr%C3%ACnh#dự-án-một-công-ty-ở-070). Run đã kẹt từ trước khi nâng cấp cũng cần làm vậy một lần |
-| `NOTIFICATIONS_ROLE_UNKNOWN` trong một bước của workflow, dù role có tồn tại | dự án một công ty ở 0.7.0: bước không có role nào. Nâng lên 0.7.1, hoặc [gửi theo id người dùng](Ch%E1%BB%A9ng-t%E1%BB%AB-PDF-v%C3%A0-quy-tr%C3%ACnh#dự-án-một-công-ty-ở-070) |
-| Danh sách không hiện thay đổi của người khác | Valkey đã chạy chưa (`REDIS_URL`)? Trong dự án một công ty ở 0.7.0 đây là [giới hạn](Th%E1%BB%9Di-gian-th%E1%BB%B1c-v%C3%A0-th%C3%B4ng-b%C3%A1o): nâng lên 0.7.1, hoặc tải lại trang |
+| Workflow vẫn `waiting` sau khi duyệt | dự án vẫn chạy 0.7.0 (một công ty): nâng lên 0.7.1 trở lên, hoặc [tự đánh thức run](Ch%E1%BB%A9ng-t%E1%BB%AB-PDF-v%C3%A0-quy-tr%C3%ACnh#dự-án-một-công-ty-ở-070). Run đã kẹt từ trước khi nâng cấp cũng cần làm vậy một lần |
+| `NOTIFICATIONS_ROLE_UNKNOWN` trong một bước của workflow, dù role có tồn tại | dự án vẫn chạy 0.7.0 (một công ty): bước không có role nào. Nâng lên 0.7.1 trở lên, hoặc [gửi theo id người dùng](Ch%E1%BB%A9ng-t%E1%BB%AB-PDF-v%C3%A0-quy-tr%C3%ACnh#dự-án-một-công-ty-ở-070) |
+| Danh sách không hiện thay đổi của người khác | Valkey đã chạy chưa (`REDIS_URL`)? Trong dự án một công ty ở 0.7.0 đây là [giới hạn](Th%E1%BB%9Di-gian-th%E1%BB%B1c-v%C3%A0-th%C3%B4ng-b%C3%A1o): nâng lên 0.7.1 trở lên, hoặc tải lại trang |
 | `403 AUTHZ_UNSUPPORTED_CONDITION` | điều kiện dòng gọi `createdBy`, đường dẫn có dấu chấm, hoặc toán tử không hỗ trợ |
 | `412 DATA_VERSION_STALE` | đọc lại bản ghi rồi thử lại |
 | `428 HTTP_PRECONDITION_REQUIRED` | gửi `If-Match` kèm version |
@@ -64,4 +64,4 @@ Lấy `traceId` của lỗi, tìm trong log, rồi mở issue trên [GitHub](htt
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>

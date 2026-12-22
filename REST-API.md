@@ -74,4 +74,4 @@ Reference: [specification, section 13](https://github.com/kieutrongthien/bieberk
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

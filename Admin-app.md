@@ -21,6 +21,21 @@ fields: {
 
 Languages, menu groups, colours and logo come from `bieberkit.config.ts` (see [Configuration](Configuration)).
 
+## Look of the admin
+
+Colours, name and logo of the project start in `bieberkit.config.ts`. While the server runs, an administrator with `settings.manage` changes them in the group **Appearance** of the settings:
+
+| Setting | Where it shows |
+| --- | --- |
+| `settings.site.logo` | the frame and the sign in |
+| `settings.site.logo-dark` | the same, while the dark palette is drawn |
+| `settings.site.favicon` | the icon of the browser tab |
+| `settings.site.tagline` | the sentence of the sign in, one for each language of the admin |
+
+An upload is a PNG, JPEG, WebP or SVG file of about 43 KB at most. A picture is served as `/api/v1/settings/look/<logo|logo-dark|favicon>?v=<version>`, which the browser keeps for ever; a new picture is a new address. `GET /api/v1/settings/look` and `GET /api/v1/settings/public` answer that address, no longer a `data:` value. The page changes as soon as a setting is saved.
+
+Reference: [admin identity](https://github.com/kieutrongthien/bieberkit/blob/main/docs/modules/admin-identity.md).
+
 ## Your own screen
 
 Create `apps/admin/src/part.ts`. It is an admin part with the name `app`.
@@ -118,4 +133,4 @@ Plugins use the same slots, see [Writing a plugin](Writing-a-plugin).
 
 ---
 
-<sub>BieberKit 0.7.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>
+<sub>BieberKit 1.0.0. This wiki is generated: an edit made here is overwritten by the next publish.</sub>

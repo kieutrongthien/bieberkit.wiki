@@ -39,6 +39,7 @@ Front end chạy ở **origin khác** không phải mô hình được tính t�
 - Tối thiểu 8 ký tự; không ép quy tắc ký tự.
 - Đăng nhập và đặt lại mật khẩu bị giới hạn tần suất theo địa chỉ và theo tài khoản.
 - Đặt mật khẩu qua link sẽ kết thúc mọi phiên của tài khoản.
+- Link đặt lại mật khẩu hoặc lời mời được lưu dưới dạng mã băm SHA-256 (`reset-password:h:<hash>`), trong database và trong Valkey, nên bản sao của một trong hai không chứa link còn hiệu lực. Link tạo trước 0.7.2 vẫn dùng được đến khi hết hạn. Truy vấn riêng của bạn trên `bk_auth_verifications` phải tra link bằng mã băm.
 - Quản trị viên mời, khóa, mở khóa người dùng, đặt lại xác thực hai lớp và kết thúc phiên ở màn **Users**.
 
 ## Chính sách bảo mật
@@ -61,4 +62,4 @@ Tham chiếu: [đặc tả module auth](https://github.com/kieutrongthien/bieber
 
 ---
 
-<sub>BieberKit 0.7.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
+<sub>BieberKit 1.0.0. Wiki này được sinh tự động: sửa trực tiếp ở đây sẽ bị ghi đè ở lần đăng sau.</sub>
